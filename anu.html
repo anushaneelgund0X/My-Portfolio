@@ -1,0 +1,1785 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- ✏️ EDIT 1: Page title + description (shows in browser tab and Google results) -->
+  <title>Anusha Vinod Neelgund — CSE Student</title>
+  <meta name="description" content="Computer science student building full stack software and AI-powered products.">
+  <meta name="theme-color" content="#100b1b">
+  <!-- ✏️ EDIT 2 (optional): After you host the site, add a share preview image:
+<meta property="og:title" content="Your Name — Software Engineer & AI Builder">
+<meta property="og:image" content="https://your-site.com/assets/preview.png"> -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap"
+    rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #100b1b;
+      --fg: #fff;
+      --mute: #a3a3a3;
+      --acc: #b78cff;
+      --acc2: #e0b7ff;
+      --line: rgba(224, 183, 255, .18);
+      --head: 'Anton', Impact, 'Arial Narrow', sans-serif;
+      --body: 'Inter', system-ui, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+      --pad: clamp(20px, 4.4vw, 68px);
+      --ease: cubic-bezier(.2, .8, .2, 1)
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg)
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font: 400 16px/1.6 var(--body);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--acc2);
+      outline-offset: 3px
+    }
+
+    ::selection {
+      background: var(--acc);
+      color: #100b1b
+    }
+
+    .mono {
+      font: 500 11px var(--mono);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--mute)
+    }
+
+    .grad {
+      background: linear-gradient(90deg, #b78cff, #e0b7ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent
+    }
+
+    h1,
+    h2,
+    h3,
+    .big {
+      font-family: var(--head);
+      font-weight: 400;
+      text-transform: uppercase;
+      line-height: .9
+    }
+
+    section {
+      padding: clamp(80px, 12vw, 170px) var(--pad);
+      position: relative
+    }
+
+    .big {
+      font-size: clamp(56px, 11vw, 190px)
+    }
+
+    .label {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 34px
+    }
+
+    .label::before {
+      content: "";
+      width: 40px;
+      height: 1px;
+      background: var(--acc)
+    }
+
+    /* reveal once */
+    .rv {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .8s var(--ease), transform .8s var(--ease)
+    }
+
+    .rv.in {
+      opacity: 1;
+      transform: none
+    }
+
+    /* nav */
+    nav {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 50;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px var(--pad);
+      transition: background .3s
+    }
+
+    nav.s {
+      background: rgba(16, 11, 27, .88);
+      backdrop-filter: blur(10px)
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font: 600 13px var(--body);
+      letter-spacing: .1em;
+      text-transform: uppercase
+    }
+
+    .logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--acc);
+      display: grid;
+      place-items: center;
+      font: 400 18px var(--head)
+    }
+
+    .links {
+      display: flex;
+      gap: 4px;
+      list-style: none
+    }
+
+    .links a {
+      display: block;
+      padding: 8px 16px;
+      border-radius: 99px;
+      font-size: 13px;
+      color: var(--mute);
+      transition: .3s
+    }
+
+    .links a:hover,
+    .links a.active {
+      color: #fff;
+      background: rgba(183, 140, 255, .12)
+    }
+
+    .burger {
+      display: none;
+      background: none;
+      border: 1px solid var(--line);
+      color: #fff;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      font-size: 18px
+    }
+
+    @media(max-width:800px) {
+      .burger {
+        display: block
+      }
+
+      .links {
+        position: fixed;
+        inset: 0;
+        background: var(--bg);
+        flex-direction: column;
+        justify-content: center;
+        padding: 0 var(--pad);
+        transform: translateY(-100%);
+        transition: transform .5s var(--ease);
+        z-index: -1
+      }
+
+      .links.open {
+        transform: none
+      }
+
+      .links a {
+        font: 400 clamp(48px, 14vw, 90px)/1.05 var(--head);
+        text-transform: uppercase;
+        color: #fff;
+        padding: 0;
+        background: none
+      }
+    }
+
+    /* buttons */
+    .btn {
+      display: inline-block;
+      padding: 16px 28px;
+      font: 600 12px var(--mono);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: none;
+      color: #fff;
+      cursor: pointer;
+      transition: .3s
+    }
+
+    .btn.p {
+      background: var(--acc);
+      border-color: var(--acc)
+    }
+
+    .btn.p:hover {
+      background: var(--acc2);
+      border-color: var(--acc2)
+    }
+
+    .btn.g:hover {
+      border-color: var(--acc);
+      color: var(--acc)
+    }
+
+    /* hero */
+    #home {
+      min-height: 100svh;
+      padding: 0;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      background: radial-gradient(ellipse 65% 55% at 60% 90%, rgba(139, 92, 246, .34), transparent 72%), var(--bg)
+    }
+
+    .bigword {
+      position: absolute;
+      top: 12svh;
+      left: 50%;
+      transform: translateX(-50%);
+      font: 400 min(24vw, 48svh)/.86 var(--head);
+      text-transform: uppercase;
+      white-space: nowrap;
+      background: linear-gradient(180deg, #c69cff, #8b5cf6 40%, rgba(139, 92, 246, 0) 95%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      pointer-events: none
+    }
+
+    .portrait {
+      position: absolute;
+      right: 6vw;
+      bottom: 0;
+      width: min(46vw, 640px);
+      height: 84svh;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center
+    }
+
+    .portrait img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: 50% 100%;
+      filter: grayscale(1) contrast(1.15) drop-shadow(-24px 0 50px rgba(183, 140, 255, .4))
+    }
+
+    .portrait svg {
+      width: 85%;
+      opacity: .9
+    }
+
+    .hero-text {
+      position: relative;
+      z-index: 3;
+      max-width: min(58%, 640px);
+      padding: 120px var(--pad) clamp(36px, 7svh, 80px)
+    }
+
+    .hello {
+      color: #e4c8ff;
+      font-size: 20px;
+      margin-bottom: 6px
+    }
+
+    h1 {
+      font-size: clamp(72px, min(12vw, 18svh), 200px)
+    }
+
+    h1 i {
+      font-style: normal;
+      color: var(--acc)
+    }
+
+    .role {
+      font: 400 clamp(24px, 3.2vw, 48px)/1.05 var(--head);
+      text-transform: uppercase;
+      color: var(--acc);
+      margin: 18px 0 12px
+    }
+
+    .desc {
+      max-width: 460px;
+      color: #e8e8e8
+    }
+
+    .cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px
+    }
+
+    .avail {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 22px;
+      color: #2dff7a
+    }
+
+    .avail i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #2dff7a;
+      animation: pulse 1.6s infinite
+    }
+
+    @keyframes pulse {
+      50% {
+        opacity: .25
+      }
+    }
+
+    @media(max-width:800px) {
+      #home {
+        flex-direction: column;
+        justify-content: flex-end
+      }
+
+      .portrait {
+        right: 50%;
+        transform: translateX(50%);
+        width: 100vw;
+        height: 62svh
+      }
+
+      .hero-text {
+        max-width: 100%;
+        padding-top: 0;
+        margin-top: 56svh
+      }
+    }
+
+    /* marquee */
+    .marquee {
+      border-block: 1px solid var(--line);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 20px 0
+    }
+
+    .marquee div {
+      display: inline-flex;
+      gap: 44px;
+      animation: mq 30s linear infinite;
+      font: 400 clamp(30px, 5vw, 64px)/1 var(--head);
+      text-transform: uppercase
+    }
+
+    .marquee b {
+      color: var(--acc);
+      font-weight: 400
+    }
+
+    @keyframes mq {
+      to {
+        transform: translateX(-50%)
+      }
+    }
+
+    /* approach + stats */
+    .statement {
+      font: 400 clamp(54px, 10.5vw, 180px)/.92 var(--head);
+      text-transform: uppercase
+    }
+
+    .intro-p {
+      max-width: 520px;
+      color: var(--mute);
+      margin: 36px 0 0 auto
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin-top: 80px;
+      border-top: 1px solid var(--line)
+    }
+
+    .stat {
+      padding: 26px 20px 0;
+      border-right: 1px solid var(--line)
+    }
+
+    .stat:first-child {
+      padding-left: 0
+    }
+
+    .stat:last-child {
+      border: 0
+    }
+
+    .stat .n {
+      font: 400 clamp(60px, 10vw, 170px)/1 var(--head)
+    }
+
+    .stat sup {
+      font-size: .45em;
+      color: var(--acc);
+      vertical-align: top
+    }
+
+    @media(max-width:600px) {
+      .stats {
+        grid-template-columns: 1fr
+      }
+
+      .stat {
+        border: 0;
+        border-bottom: 1px solid var(--line);
+        padding-left: 0
+      }
+    }
+
+    /* about */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(28px, 5vw, 70px);
+      margin-top: 40px
+    }
+
+    .quote {
+      font: 500 clamp(20px, 2.3vw, 32px)/1.3 var(--body);
+      letter-spacing: -.01em;
+      grid-column: 1/-1;
+      max-width: 900px
+    }
+
+    .quote em {
+      font-style: normal;
+      color: var(--acc)
+    }
+
+    .alist {
+      list-style: none;
+      counter-reset: a
+    }
+
+    .alist li {
+      counter-increment: a;
+      display: flex;
+      gap: 18px;
+      align-items: baseline;
+      padding: 18px 0;
+      border-top: 1px solid var(--line);
+      font: 400 clamp(22px, 2.4vw, 34px)/1.1 var(--head);
+      text-transform: uppercase;
+      transition: .3s
+    }
+
+    .alist li::before {
+      content: "0" counter(a);
+      font: 11px var(--mono);
+      color: var(--acc)
+    }
+
+    .alist li:last-child {
+      border-bottom: 1px solid var(--line)
+    }
+
+    .alist li:hover {
+      padding-left: 14px;
+      color: var(--acc)
+    }
+
+    .ide {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #171025;
+      overflow: hidden
+    }
+
+    .ide-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .ide-bar button {
+      font: 600 10px var(--mono);
+      padding: 5px 12px;
+      background: rgba(183, 140, 255, .18);
+      border: 1px solid var(--acc);
+      color: var(--acc);
+      border-radius: 4px;
+      cursor: pointer
+    }
+
+    .ide pre {
+      padding: 20px;
+      font: 13px/1.8 var(--mono);
+      color: rgba(245, 237, 255, .88);
+      white-space: pre-wrap
+    }
+
+    .k {
+      color: #d8b4fe
+    }
+
+    .v {
+      color: #79c0ff
+    }
+
+    .s {
+      color: #a5d6ff
+    }
+
+    .f {
+      color: #d2a8ff
+    }
+
+    .out {
+      border-top: 1px dashed var(--line);
+      padding: 14px 20px;
+      background: #100b1b;
+      font: 12px/1.6 var(--mono);
+      color: #2dff7a;
+      min-height: 72px
+    }
+
+    @media(max-width:800px) {
+      .about-grid {
+        grid-template-columns: 1fr
+      }
+    }
+
+    /* skills */
+    .cat {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 20px;
+      border-top: 1px solid var(--line);
+      padding: 26px 0
+    }
+
+    .cat h3 {
+      font: 600 12px var(--mono);
+      letter-spacing: .16em;
+      color: var(--acc)
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 30px
+    }
+
+    .tags span {
+      font: 400 clamp(40px, 6.5vw, 104px)/1 var(--head);
+      text-transform: uppercase;
+      transition: .3s
+    }
+
+    .tags:hover span {
+      opacity: .2
+    }
+
+    .tags span:hover {
+      opacity: 1;
+      color: var(--acc)
+    }
+
+    @media(max-width:700px) {
+      .cat {
+        grid-template-columns: 1fr
+      }
+    }
+
+    /* work */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 40px
+    }
+
+    .filters button {
+      font: 500 11px var(--mono);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: 8px 16px;
+      border: 1px solid var(--line);
+      background: none;
+      color: var(--mute);
+      border-radius: 99px;
+      cursor: pointer
+    }
+
+    .filters button:hover,
+    .filters button.on {
+      border-color: var(--acc);
+      color: #fff;
+      background: rgba(183, 140, 255, .1)
+    }
+
+    .project {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: clamp(24px, 5vw, 70px);
+      align-items: center;
+      padding: clamp(30px, 5vw, 60px) 0;
+      border-top: 1px solid var(--line)
+    }
+
+    .project:nth-of-type(even) .pi {
+      order: 2
+    }
+
+    .pn {
+      font: 400 clamp(90px, 13vw, 220px)/.8 var(--head);
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(224, 183, 255, .38)
+    }
+
+    .pt {
+      font: 400 clamp(40px, 5.4vw, 90px)/.92 var(--head);
+      text-transform: uppercase;
+      margin: 20px 0 14px
+    }
+
+    .pd {
+      color: var(--mute);
+      max-width: 440px;
+      margin-bottom: 20px
+    }
+
+    .pg {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 26px
+    }
+
+    .pg span {
+      font: 11px var(--mono);
+      letter-spacing: .1em;
+      padding: 6px 12px;
+      border: 1px solid var(--line);
+      text-transform: uppercase;
+      color: var(--mute)
+    }
+
+    .plinks {
+      display: flex;
+      gap: 24px
+    }
+
+    .plinks a {
+      font: 600 12px var(--mono);
+      letter-spacing: .14em;
+      border-bottom: 1px solid var(--acc);
+      padding-bottom: 5px
+    }
+
+    .plinks a:hover {
+      color: var(--acc)
+    }
+
+    .pm {
+      
+      aspect-ratio: 4/3;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 59, 31, .55), transparent 70%), #171025
+    }
+
+    .pm img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover
+    }
+
+    .pm .mono {
+      position: relative
+    }
+
+    @media(max-width:800px) {
+      .project {
+        grid-template-columns: 1fr
+      }
+
+      .project:nth-of-type(even) .pi {
+        order: 0
+      }
+    }
+
+    /* timeline */
+    .tl {
+      display: grid;
+      grid-template-columns: minmax(200px, .9fr) 1.1fr;
+      gap: 24px;
+      align-items: center;
+      padding: clamp(24px, 4vw, 46px) 0;
+      border-top: 1px solid var(--line)
+    }
+
+    .tl:last-child {
+      border-bottom: 1px solid var(--line)
+    }
+
+    .tl .yr {
+      font: 400 clamp(60px, 10vw, 170px)/.9 var(--head)
+    }
+
+    .tl:hover .yr {
+      color: var(--acc)
+    }
+
+    .tl p {
+      font: 400 clamp(22px, 2.8vw, 42px)/1.1 var(--head);
+      text-transform: uppercase;
+      max-width: 540px
+    }
+
+    @media(max-width:640px) {
+      .tl {
+        grid-template-columns: 1fr;
+        gap: 6px
+      }
+    }
+
+    /* building + contact */
+    #building {
+      text-align: center
+    }
+
+    .flow {
+      font: 400 clamp(64px, 13vw, 230px)/.9 var(--head);
+      text-transform: uppercase
+    }
+
+    .flow div:nth-child(2) {
+      color: transparent;
+      -webkit-text-stroke: 1.5px #fff
+    }
+
+    .flow div:nth-child(3) {
+      background: linear-gradient(90deg, #b78cff, #e0b7ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent
+    }
+
+    #building p {
+      max-width: 560px;
+      margin: 36px auto 0;
+      color: var(--mute)
+    }
+
+    .c-big {
+      font-size: clamp(64px, 15vw, 280px)
+    }
+
+    .c-big i {
+      font-style: normal;
+      color: var(--acc)
+    }
+
+    .c-sub {
+      font-size: clamp(18px, 2vw, 26px);
+      color: var(--mute);
+      margin: 30px 0 36px
+    }
+
+    .c-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px
+    }
+
+    .c-mail {
+      display: inline-block;
+      margin-top: 60px;
+      font: 400 clamp(26px, 6vw, 90px)/1 var(--head);
+      text-transform: uppercase;
+      border-top: 1px solid var(--line);
+      padding-top: 26px;
+      word-break: break-all
+    }
+
+    .c-mail:hover {
+      color: var(--acc)
+    }
+
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 32px var(--pad);
+      border-top: 1px solid var(--line)
+    }
+
+    footer a:hover {
+      color: var(--acc)
+    }
+
+    footer nav {
+      all: unset
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 26px;
+      left: 50%;
+      transform: translate(-50%, 30px);
+      background: #1a1228;
+      border: 1px solid var(--acc);
+      padding: 12px 22px;
+      border-radius: 99px;
+      font: 600 11px var(--mono);
+      letter-spacing: .12em;
+      opacity: 0;
+      pointer-events: none;
+      transition: .3s;
+      z-index: 99
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0)
+    }
+
+    /* ═══ COLLABORATOR CURSORS ═══ */
+    .bx-layer,
+    .builders {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60
+    }
+
+    .builders {
+      z-index: 70
+    }
+
+    .chip {
+      position: absolute;
+      left: 0;
+      top: 0;
+      will-change: transform;
+      transition: opacity .5s
+    }
+
+    .chip::before {
+      content: "";
+      position: absolute;
+      left: -20px;
+      top: -20px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--c), transparent 68%);
+      opacity: .32
+    }
+
+    .chip .ptr {
+      position: relative;
+      display: block;
+      width: 20px;
+      height: 20px;
+      transform-origin: 2px 2px;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .7))
+    }
+
+    .chip .ptr path {
+      fill: var(--c);
+      stroke: #fff;
+      stroke-width: 1
+    }
+
+    .chip .lbl {
+      position: absolute;
+      left: 16px;
+      top: 16px;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      background: var(--c);
+      color: #171025;
+      font: 700 10px var(--mono);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      border-radius: 4px;
+      white-space: nowrap;
+      box-shadow: 0 8px 22px -6px var(--c)
+    }
+
+    .chip .speech {
+      position: absolute;
+      left: 16px;
+      bottom: calc(100% + 6px);
+      background: rgba(26, 18, 40, .96);
+      border: 1px solid var(--c);
+      color: #fff;
+      font: 500 10px var(--mono);
+      padding: 4px 9px;
+      border-radius: 4px;
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateY(5px);
+      transition: .25s
+    }
+
+    .chip.talk .speech {
+      opacity: 1;
+      transform: none
+    }
+
+    .chip.docked {
+      opacity: .5
+    }
+
+    .chip.docked .lbl {
+      left: auto;
+      right: 20px;
+      top: -3px;
+      box-shadow: none
+    }
+
+    .chip.docked .speech,
+    .chip.docked::before {
+      display: none
+    }
+
+    .bx {
+      position: absolute;
+      border: 1px solid #a78bfa;
+      background: rgba(167, 139, 250, .08);
+      box-shadow: 0 0 22px rgba(167, 139, 250, .22);
+      transition: opacity .45s
+    }
+
+    .bx.fade {
+      opacity: 0
+    }
+
+    .bx .tab {
+      position: absolute;
+      left: -1px;
+      top: -18px;
+      background: #a78bfa;
+      color: #fff;
+      font: 600 9px var(--mono);
+      letter-spacing: .05em;
+      padding: 2px 6px;
+      border-radius: 2px;
+      white-space: nowrap
+    }
+
+    .bx .h {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: #100b1b;
+      border: 1px solid #a78bfa;
+      margin: -3px 0 0 -3px
+    }
+
+    .rip {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      margin: -6px;
+      border: 2px solid var(--c);
+      border-radius: 50%;
+      animation: rip .6s ease-out forwards
+    }
+
+    @keyframes rip {
+      to {
+        transform: scale(4.5);
+        opacity: 0
+      }
+    }
+
+    .bx.amb {
+      border-color: var(--c);
+      background: color-mix(in srgb, var(--c) 13%, transparent);
+      box-shadow: 0 0 18px color-mix(in srgb, var(--c) 35%, transparent)
+    }
+
+    .bx.amb .tab {
+      background: var(--c);
+      color: #171025
+    }
+
+    .bx.amb .h {
+      border-color: var(--c)
+    }
+
+    .bx.meas {
+      border-style: dashed
+    }
+
+    .bx.mk {
+      border: 0;
+      border-bottom: 2px solid var(--c);
+      background: color-mix(in srgb, var(--c) 26%, transparent);
+      box-shadow: none
+    }
+
+    .bx.mk .h {
+      display: none
+    }
+
+    @media(max-width:768px) {
+      .chip .lbl {
+        font-size: 9px;
+        padding: 3px 7px
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+
+      .bx-layer,
+      .builders {
+        display: none
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      * {
+        animation: none !important;
+        transition: none !important
+      }
+
+      .rv {
+        opacity: 1;
+        transform: none
+      }
+
+      html {
+        scroll-behavior: auto
+      }
+    }
+  </style>
+  <noscript>
+    <style>
+      .rv {
+        opacity: 1 !important;
+        transform: none !important
+      }
+    </style>
+  </noscript>
+</head>
+
+<body>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="bx-layer" id="bxLayer" aria-hidden="true"></div>
+  <div class="builders" id="builders" aria-hidden="true"></div>
+
+  <nav id="nav">
+    <a href="#home" class="brand">
+      <!-- ✏️ EDIT 3: Logo letter = first letter of your name -->
+      <span class="logo" data-initial>A</span>
+      <!-- ✏️ EDIT 4: Your name (also set in CONFIG at the bottom) -->
+      <span data-name>ANUSHA VINOD NEELGUND</span>
+    </a>
+    <ul class="links" id="links">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#journey">Timeline</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false">☰</button>
+  </nav>
+
+  <!-- ═══ HERO ═══ -->
+  <section id="home">
+    <!-- ✏️ EDIT 5: Big background word. Keep it short (one word works best). -->
+    <div class="bigword" aria-hidden="true">Portfolio</div>
+
+    <div class="portrait">
+      <!-- Placeholder silhouette: disappears automatically once your photo loads -->
+      <svg viewBox="0 0 400 520" aria-hidden="true" id="sil">
+        <path
+          d="M200 40c-52 0-84 40-84 94 0 38 16 66 38 82v30c-70 18-122 58-130 274h352c-8-216-60-256-130-274v-30c22-16 38-44 38-82 0-54-32-94-84-94z"
+          fill="#222" />
+      </svg>
+      <!-- ✏️ EDIT 6: YOUR PHOTO. Save a transparent-background PNG (cut-out of you, waist-up)
+         as  assets/portrait.png  next to this file. Update the alt text with your name.
+         Free background removal: remove.bg -->
+      <img src="anu.png" alt="Portrait of Your Name" onload="document.getElementById('sil').remove()"
+        onerror="this.remove()">
+    </div>
+
+    <div class="hero-text">
+      <p class="hello rv">Hello, I'm</p>
+      <!-- ✏️ EDIT 7: First and last name are filled from CONFIG at the bottom -->
+      <h1 class="rv"><span data-first>ANUSHA VINOD</span><br><span data-last>NEELGUND</span><i>.</i></h1>
+      <!-- ✏️ EDIT 8: Your role. Be honest: "CS Student & Software Developer" is stronger than a title you haven't earned yet -->
+      <p class="role rv">Computer Science<br>&amp; Engineering Student</p>
+      <!-- ✏️ EDIT 9: One-sentence pitch -->
+      <p class="desc rv">I am a Computer Science Engineering student interested in Python and learning new technologies.</p>
+      <div class="cta rv">
+        <a href="#work" class="btn p">View work</a>
+        <a href="#contact" class="btn g">Let's talk</a>
+      </div>
+      <!-- ✏️ EDIT 10: Availability. Delete this whole line if you're not looking for work. Change "India" to your location. -->
+      <p class="avail mono rv"><i></i>Computer Science Engineering Student · India</p>
+    </div>
+  </section>
+
+  <!-- ✏️ EDIT 11: Marquee words. Only list things you can back up in the Skills section. -->
+  <div class="marquee" aria-hidden="true">
+    <div>
+      <span>Computer Science</span><b>✦</b><span>Python</span><b>✦</b><span>Learning</span><b>✦</b><span>Technology</span><b>✦</b><span>Problem Solving</span><b>✦</b>
+      <span>Computer Science</span><b>✦</b><span>Python</span><b>✦</b><span>Learning</span><b>✦</b><span>Technology</span><b>✦</b><span>Problem Solving</span><b>✦</b>
+    </div>
+  </div>
+
+  <!-- ═══ APPROACH ═══ -->
+  <section id="intro">
+    <div class="label mono rv">Approach</div>
+    <div class="statement rv">I love learning<br>and exploring<br><span class="grad">technology.</span></div>
+    <!-- ✏️ EDIT 12: Your approach in 2 sentences -->
+    <p class="intro-p rv">I enjoy exploring computer science concepts, improving my programming skills, and learning how technology can solve everyday problems.</p>
+
+    <div class="stats">
+      <!-- ✏️ EDIT 13: Update these numbers. They are counted up automatically. Use only true numbers. -->
+      <div class="stat rv">
+        <div class="n"><span data-count="3">3</span><sup>+</sup></div>
+        <div class="mono">Projects listed</div>
+      </div>
+      <div class="stat rv">
+        <div class="n"><span data-count="1">1</span><sup>+</sup></div>
+        <div class="mono">Work experience</div>
+      </div>
+      <div class="stat rv">
+        <div class="n"><span data-count="1">0</span><sup>+</sup></div>
+        <div class="mono">Main interest</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ ABOUT ═══ -->
+  <section id="about">
+    <div class="label mono rv">About</div>
+    <h2 class="big rv">About <span class="grad">me</span></h2>
+    <div class="about-grid">
+      <!-- ✏️ EDIT 14: Your bio. Mention your college / year if you want. -->
+      <p class="quote rv">I'm a <em>Computer Science and Engineering</em> student at <em>SKSVMACET</em>, currently in my 5th semester. I am interested in Python and continuously developing my technical skills.</p>
+
+      <!-- ✏️ EDIT 15: Your focus areas (keep to 5 or fewer) -->
+      <ul class="alist rv">
+        <li>Computer Science Engineering</li>
+        <li>Python programming</li>
+        <li>Programming fundamentals</li>
+        <li>Problem solving</li>
+        <li>Learning new technologies</li>
+      </ul>
+
+      <div class="ide rv">
+        <div class="ide-bar"><span class="mono">engineer.js</span><button id="run">▶ Run</button></div>
+        <!-- ✏️ EDIT 16: Update name / focus in this code sample -->
+        <pre><code><span class="k">const</span> <span class="v">engineer</span> = {
+  <span class="v">name</span>: <span class="s" data-codename>"ANUSHA VINOD NEELGUND"</span>,
+  <span class="v">focus</span>: [<span class="s">"Python"</span>, <span class="s">"Computer Science"</span>, <span class="s">"Learning"</span>],
+  <span class="v">learning</span>: <span class="k">true</span>,
+};
+
+<span class="k">function</span> <span class="f">next</span>() {
+  <span class="f">build</span>(); <span class="f">test</span>(); <span class="f">ship</span>();
+}</code></pre>
+        <div class="out" id="out">&gt; Click Run to see the output.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ SKILLS ═══ -->
+  <section id="skills">
+    <div class="label mono rv">Capabilities</div>
+    <h2 class="big rv">Skills &amp; <span class="grad">tools</span></h2>
+    <!-- ✏️ EDIT 17: Keep only technologies you've actually used. Recruiters will ask about everything listed. -->
+    <div style="margin-top:40px">
+      <div class="cat rv">
+        <h3>Languages</h3>
+        <div class="tags"><span>Python</span>
+        </div>
+      </div>
+      <div class="cat rv">
+        <h3>Web &amp; backend</h3>
+        <div class="tags"><span>HTML</span><span>CSS</span></div>
+      </div>
+      <div class="cat rv">
+        <h3>Databases</h3>
+        <div class="tags"><span>Learning databases</span></div>
+      </div>
+      <div class="cat rv">
+        <h3>AI &amp; tools</h3>
+        <div class="tags"><span>GitHub</span><span>VS Code</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ WORK ═══ -->
+  <section id="work">
+    <div class="label mono rv">Selected work</div>
+    <h2 class="big rv">Work that <span class="grad">ships</span></h2>
+    <div class="filters" style="margin-top:34px">
+      <button class="on" data-f="all">All</button>
+      <button data-f="ai">AI / ML</button>
+      <button data-f="fullstack">Full stack</button>
+      <button data-f="automation">Automation</button>
+    </div>
+
+    <!-- ✏️ EDIT 18 (per project): change the title, description, tags and year.
+       data-cat controls the filter buttons (ai / fullstack / automation).
+       "Live demo" and "Code" currently point to "#": replace with real URLs, or delete the link.
+       Screenshot: add  <img src="assets/ruralworks.png" alt="Project screenshot">  inside .pm -->
+      
+<article class="project rv" data-cat="fullstack">
+  <div class="pi">
+    <div class="pn">01</div>
+
+    <h3 class="pt">Peer Learning &amp; Study Group Scheduler</h3>
+
+    <p class="pd">
+      A collaborative learning platform where students can
+      create and join study groups, schedule learning sessions,
+      discuss subjects and share knowledge with peers.
+    </p>
+
+    <div class="pg">
+      <span>HTML</span>
+      <span>CSS</span>
+      <span>JavaScript</span>
+      <span>Full Stack</span>
+    </div>
+
+    <div class="pg">
+      <span>CODEFIESTA 6.0</span>
+      <span>24 Hours Hackathon</span>
+      <span>March 2026</span>
+    </div>
+
+    <p class="pd">
+      🏆 Best Project Award Winner
+    </p>
+
+    <div class="plinks">
+      <a href="#" target="_blank" rel="noopener">Live Demo</a>
+      <a href="#" target="_blank" rel="noopener">Code</a>
+    </div>
+  </div>
+
+  <div class="pm">
+    <img src="peer-learning.png"
+         alt="Peer Learning and Study Group Scheduler showcase">
+  </div>
+</article>
+    <article class="project rv" data-cat="ai fullstack">
+      <div class="pi">
+        <div class="pn">02</div>
+        <h3 class="pt">YatraGo</h3>
+        <p class="pd">AI travel companion that suggests personalised itineraries and places to visit, with a chat
+          interface for questions on the go.</p>
+        <!-- ✏️ Check these tags: remove "Maps API" if you didn't use one -->
+        <div class="pg"><span>LLM API</span><span>JavaScript</span><span>Node.js</span><span>Maps API</span></div>
+        <div class="plinks"><a href="#" target="_blank" rel="noopener">Live demo</a><a
+            href="https://github.com/yourusername/yatrago" target="_blank" rel="noopener">Code</a></div>
+      </div>
+      <div class="pm">
+    <img src="yatrago.png" alt="YatraGo   screenshot">
+</div>
+    </article>
+
+    <article class="project rv" data-cat="ai automation">
+      <div class="pi">
+        <div class="pn">03</div>
+        <h3 class="pt">College AI Assistant</h3>
+        <p class="pd">Chat bot that answers academic questions, timetable queries and campus notices over a messaging
+          platform.</p>
+        <!-- ✏️ Replace "Messaging" with the platform (Telegram, WhatsApp, Discord...) -->
+        <div class="pg"><span>Python</span><span>LLM API</span><span>Messaging</span></div>
+        <div class="plinks"><a href="#" target="_blank" rel="noopener">Live demo</a><a
+            href="https://github.com/yourusername/college-assistant" target="_blank" rel="noopener">Code</a></div>
+      </div>
+      <div class="pm">
+    <img src="ai.png" alt="College AI Assistant screenshot">
+</div>
+    </article>
+
+
+   
+  </section>
+
+  <!-- ═══ TIMELINE ═══ -->
+  <section id="journey">
+    <div class="label mono rv">Timeline</div>
+    <h2 class="big rv">The <span class="grad">journey</span></h2>
+    <!-- ✏️ EDIT 19: Make this match your real path (years + what you learned/built). Add or remove rows freely. -->
+    <div style="margin-top:50px">
+      <div class="tl rv">
+        <div class="yr">2024</div>
+        <p>Started learning Computer Science Engineering fundamentals</p>
+      </div>
+      <div class="tl rv">
+        <div class="yr">2025</div>
+        <p>Continued developing programming and technical skills</p>
+      </div>
+      <div class="tl rv">
+        <div class="yr">2026</div>
+        <p>Exploring Python and participating in technical activities</p>
+      </div>
+      <div class="tl rv">
+        <div class="yr">Next</div>
+        <p>Continue learning, building projects and improving my skills</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ BUILDING ═══ -->
+  <section id="building">
+    <div class="mono rv" style="margin-bottom:34px">● Currently building</div>
+    <div class="flow rv">
+      <div>Ideas →</div>
+      <div>Code →</div>
+      <div>Products</div>
+    </div>
+    <!-- ✏️ EDIT 20: What you're working on right now (be specific, e.g. "a RAG chat bot for my college notes") -->
+    <p class="rv">I am currently focused on strengthening my programming fundamentals and learning Python.</p>
+  </section>
+
+  <!-- ═══ CONTACT ═══ -->
+  <section id="contact">
+    <div class="label mono rv">Contact</div>
+    <h2 class="big c-big rv">Let's build<br>something<i>.</i></h2>
+    <p class="c-sub rv">Have an idea, project or opportunity? Let's talk.</p>
+    <div class="c-row rv">
+      <!-- ✏️ EDIT 21: Email and links are filled from CONFIG at the bottom -->
+      <a data-mail class="btn p" href="mailto:anushaneelgund25@gmail.com">Email me</a>
+      <button class="btn g" id="copy">Copy email</button>
+      <a data-linkedin class="btn g" href="https://www.linkedin.com/in/AnushaVN" target="_blank"
+        rel="noopener">LinkedIn</a>
+      <a data-github class="btn g" href="https://github.com/anushaneelgund0X" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <a data-mail data-text class="c-mail rv" href="mailto:anushaneelgund25@gmail.com">anushaneelgund25@gmail.com ↗</a>
+  </section>
+
+  <footer class="mono">
+    <span data-name>Anusha Vinod Neelgund</span>
+    <span>
+      <a data-github href="https://github.com/anushaneelgund0X" target="_blank" rel="noopener">GitHub</a> ·
+      <a data-linkedin href="https://www.linkedin.com/in/AnushaVN" target="_blank" rel="noopener">LinkedIn</a> ·
+      <a data-mail href="mailto:anushaneelgund25@gmail.com">Email</a>
+    </span>
+    <!-- ✏️ EDIT 22: Copyright name and year -->
+    <span>© 2026 <span data-name>Anusha Vinod Neelgund </span></span>
+  </footer>
+
+  <script>
+    /* ═══════════════════════════════════════════════════════════
+       ✏️ CONFIG — EDIT ONLY THIS BLOCK for name, email and links.
+       Everything marked data-name / data-mail / data-github /
+       data-linkedin in the page updates automatically.
+       ═══════════════════════════════════════════════════════════ */
+    const CONFIG = {
+      first: "Anusha Vinod",                               // first name
+      last: "Neelgund",                                // last name
+      email: "anushaneelgund25@gmail.com",                    // your real email
+      github: "https://github.com/anushaneelgund0X",   // your GitHub profile
+      linkedin: "https://www.linkedin.com/in/AnushaVN" // your LinkedIn profile
+    };
+    /* ═══════════════════════════════════════════════════════════ */
+
+    (() => {
+      const $ = (s, c = document) => c.querySelector(s);
+      const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+      const full = CONFIG.first + " " + CONFIG.last;
+
+      /* apply config */
+      document.title = full + " — CSE Student";
+      $$("[data-name]").forEach(e => e.textContent = full);
+      $$("[data-first]").forEach(e => e.textContent = CONFIG.first);
+      $$("[data-last]").forEach(e => e.textContent = CONFIG.last);
+      $$("[data-initial]").forEach(e => e.textContent = CONFIG.first[0].toUpperCase());
+      $$("[data-codename]").forEach(e => e.textContent = '"' + full + '"');
+      $$("[data-mail]").forEach(e => { e.href = "mailto:" + CONFIG.email; if (e.hasAttribute("data-text")) e.textContent = CONFIG.email + " ↗"; });
+      $$("[data-github]").forEach(e => e.href = CONFIG.github);
+      $$("[data-linkedin]").forEach(e => e.href = CONFIG.linkedin);
+      const img = $(".portrait img"); if (img) img.alt = "Portrait of " + full;
+
+      /* nav */
+      const nav = $("#nav"), burger = $("#burger"), links = $("#links");
+      addEventListener("scroll", () => nav.classList.toggle("s", scrollY > 30), { passive: true });
+      burger.onclick = () => { const o = links.classList.toggle("open"); burger.setAttribute("aria-expanded", o); };
+      $$("#links a").forEach(a => a.onclick = () => { links.classList.remove("open"); burger.setAttribute("aria-expanded", false); });
+      const spy = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) $$("#links a").forEach(a => a.classList.toggle("active", a.hash === "#" + e.target.id));
+      }), { rootMargin: "-40% 0px -50% 0px" });
+      ["home", "about", "skills", "work", "journey", "contact"].forEach(id => spy.observe($("#" + id)));
+
+      /* one-time reveal + counters */
+      function count(el) {
+        $$("[data-count]", el).forEach(n => {
+          const t = +n.dataset.count, s = performance.now();
+          (function loop(now) {
+            const p = Math.min((now - s) / 1400, 1);
+            n.textContent = String(Math.round(t * (1 - Math.pow(1 - p, 4)))).padStart(2, "0");
+            if (p < 1) requestAnimationFrame(loop);
+          })(s);
+        });
+      }
+
+      /* ─── always start at the top on every load/refresh ─── */
+      history.scrollRestoration = 'manual';
+      window.scrollTo(0, 0);
+
+      /* ───────── scroll state: cursors rest at the right edge until the first
+         scroll DOWN, build while you scroll down, and go back to rest for good
+         as soon as you scroll up (content then appears instantly). ───────── */
+      const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
+      let started = false, retired = false, lastY = 0; /* lastY=0 matches forced top */
+      const docked = () => !started || retired;
+      addEventListener("scroll", () => {
+        const d = scrollY - lastY;
+        if (Math.abs(d) < 2) return;
+        if (d < 0) retired = true; else started = true;
+        lastY = scrollY;
+      }, { passive: true });
+
+      const pending = new Map();
+      const revealed = new WeakSet();          /* ← guard: each element revealed exactly once */
+      function reveal(el) {
+        if (revealed.has(el) || el.classList.contains("in")) return;
+        revealed.add(el);
+        el.classList.add("in"); count(el); io.unobserve(el); pending.delete(el);
+      }
+      const io = new IntersectionObserver(es => es.forEach(e => {
+        const el = e.target;
+        if (revealed.has(el)) { io.unobserve(el); return; }   /* already done — stop watching */
+        if (!e.isIntersecting) { pending.delete(el); return; }
+        if (reduce || docked() || el.closest("#home")) reveal(el);
+        else if (!pending.has(el)) pending.set(el, performance.now()); /* no double-queue */
+      }), { threshold: .1 });
+      $$(".rv").forEach((el, i) => { el.style.transitionDelay = (i % 4) * 0.06 + "s"; io.observe(el); });
+
+      /* ───────── collaborator cursors: every one has its own job ─────────
+         build   → draws blueprint boxes and reveals new content
+         measure → drops dashed dimension guides on headings and cards
+         mark    → highlights paragraphs like a marker pen
+         click   → tests buttons and links (visual only, nothing is really clicked)
+         comment → leaves review comments
+         fps     → hovers top-right with a live frame-rate readout
+         deploy  → hovers bottom-left, "deploy %" follows your scroll progress  */
+      if (!reduce) {
+        const bLayer = $("#builders"), bxLayer = $("#bxLayer");
+        const rand = (a, b) => a + Math.random() * (b - a);
+        const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+        const ease = p => 1 - Math.pow(1 - p, 3);
+        const clampX = x => Math.max(12, Math.min(innerWidth - 24, x));
+        const clampY = y => Math.max(12, Math.min(innerHeight - 24, y));
+
+        /* ✏️ EDIT 24 (optional): rename agents, recolour them, change speech lines.
+           Order matters: the first 6 are used on phones, 8 on tablets, all 10 on desktop. */
+        const roster = [
+          ["Layout", "#00d2ff", "build", "Aligning the grid"],
+          ["Inspector", "#f43f5e", "measure", "Measuring spacing"],
+          ["Marker", "#facc15", "mark", "Reading closely"],
+          ["Tests", "#38bdf8", "click", "Clicking everything"],
+          ["Backend", "#10b981", "build", "Wiring up routes"],
+          ["Deploy", "#f59e0b", "deploy", "Almost live"],
+          ["Styles", "#e0b7ff", "build", "Tuning spacing"],
+          ["Reviewer", "#e879f9", "comment", "Reviewing"],
+          ["Motion", "#a855f7", "build", "Smoothing easing"],
+          ["Profiler", "#2dff7a", "fps", "Watching frame rate"]
+        ].slice(0, innerWidth < 768 ? 6 : innerWidth < 1100 ? 8 : 10);
+
+        const SEL = {
+          measure: ".big,.statement,.pt,.stat,.cat,.ide,.tl,.pm",
+          mark: ".desc,.pd,.intro-p,.quote,.c-sub,#building p",
+          click: ".btn,.filters button,.plinks a,.links a",
+          comment: ".pg span,.tags span,.pn,.alist li,.label"
+        };
+        const NOTES = ["Nice spacing", "Contrast looks good", "Ship it", "Clean layout", "Good hierarchy", "Readable at 16px"];
+
+        const agents = roster.map(([name, color, kind, line], i) => {
+          const el = document.createElement("div");
+          el.className = "chip docked";
+          el.style.setProperty("--c", color);
+          el.innerHTML = '<svg class="ptr" viewBox="0 0 16 16"><path d="M2 1.5l12 5.2-5.2 1.7L7 14z"/></svg>' +
+            '<div class="speech">' + line + '</div><span class="lbl">' + name + '</span>';
+          bLayer.appendChild(el);
+          return {
+            el, ptr: el.firstChild, speech: el.children[1], lbl: el.lastChild, name, color, kind,
+            x: innerWidth + 40, y: 90 + i * 40, vx: 0, vy: 0, tx: 0, ty: 0,
+            hx: rand(.1, .85) * innerWidth, hy: rand(.2, .8) * innerHeight,
+            w: rand(.5, 1.1), ph: rand(0, 6.28), r: rand(18, 46), next: performance.now() + rand(0, 1500),
+            job: null, talkUntil: 0, isDocked: true, lblAt: 0,
+            k: rand(55, 85), c: rand(10, 14) /* own weight → never in lockstep */
+          };
+        });
+
+        function labelOf(el) {
+          if (el.dataset.bl) return el.dataset.bl;
+          const c = el.classList;
+          if (c.contains("label")) return "Label";
+          if (c.contains("big") || c.contains("statement") || c.contains("flow")) return "Headline";
+          if (c.contains("stat")) return "Metric";
+          if (c.contains("project")) return "Project";
+          if (c.contains("tl")) return "Milestone";
+          if (c.contains("cat")) return "Skills";
+          if (c.contains("ide")) return "Code editor";
+          if (c.contains("alist")) return "Focus areas";
+          if (c.contains("filters")) return "Filters";
+          if (c.contains("c-row")) return "Controls";
+          if (c.contains("c-mail")) return "Contact";
+          return el.tagName === "P" ? "Copy" : "Block";
+        }
+
+        function makeBox(cls, color) {
+          const bx = document.createElement("div");
+          bx.className = "bx " + cls;
+          if (color) bx.style.setProperty("--c", color);
+          bx.innerHTML = '<span class="tab"></span>' + [[0, 0], [100, 0], [0, 100], [100, 100]].map(p => '<span class="h" style="left:' + p[0] + '%;top:' + p[1] + '%"></span>').join("");
+          bxLayer.appendChild(bx);
+          return { bx, tab: bx.firstChild };
+        }
+        function setBox(box, r, wp, hp, text) {
+          const s = box.bx.style;
+          s.left = r.left + "px"; s.top = r.top + "px";
+          s.width = r.width * wp + "px"; s.height = r.height * hp + "px";
+          box.tab.textContent = text;
+          box.tab.style.top = r.top < 26 ? "auto" : ""; box.tab.style.bottom = r.top < 26 ? "-18px" : "";
+        }
+        function ripple(a) {
+          const d = document.createElement("div");
+          d.className = "rip"; d.style.setProperty("--c", a.color);
+          d.style.left = a.x + "px"; d.style.top = a.y + "px";
+          bLayer.appendChild(d); setTimeout(() => d.remove(), 700);
+        }
+        function say(a, now, text) {
+          a.speech.textContent = text;
+          a.el.classList.add("talk"); a.talkUntil = now + 2400;
+          setTimeout(() => a.el.classList.remove("talk"), 2000);
+        }
+        function dropJob(a, instant) {
+          const j = a.job; if (!j) return;
+          if (j.kind === "build") reveal(j.el);
+          if (j.box) { const b = j.box.bx; if (instant) b.remove(); else { b.classList.add("fade"); setTimeout(() => b.remove(), 450); } }
+          a.job = null;
+        }
+        const taken = el => agents.some(o => o.job && o.job.el === el);
+        function findTarget(kind) {
+          const list = $$(SEL[kind]).filter(el => {
+            if (taken(el)) return false;
+            const r = el.getBoundingClientRect();
+            return r.width > 20 && r.height > 10 && r.bottom > 70 && r.top < innerHeight - 30 &&
+              (el.classList.contains("in") || el.closest(".in") || el.closest("#home"));
+          });
+          return list.length ? pick(list) : null;
+        }
+        function ambientStart(a, now) {
+          const kind = a.kind === "build" ? pick(["measure", "mark"]) : a.kind;
+          const el = findTarget(kind);
+          if (!el) return false;
+          a.job = { el, kind, ph: 0, t0: now };
+          return true;
+        }
+        /* one frame of an ambient (non-build) job */
+        function ambientStep(a, j, r, now) {
+          if (j.ph === 0) {
+            const pt = { measure: [r.left, r.top], mark: [r.left, r.top + r.height * .6], click: [r.left + r.width / 2, r.top + r.height / 2], comment: [r.right, r.top] }[j.kind];
+            a.tx = clampX(pt[0]); a.ty = clampY(pt[1]);
+            if (Math.hypot(a.x - a.tx, a.y - a.ty) < 30 || now - j.t0 > 1100) {
+              j.ph = 1; j.t0 = now; ripple(a);
+              if (j.kind !== "comment") j.box = makeBox("amb " + (j.kind === "measure" ? "meas" : j.kind === "mark" ? "mk" : ""), a.color);
+              if (j.kind === "comment") say(a, now, pick(NOTES));
+              if (j.kind === "click") say(a, now, "Clicked ✔");
+            }
+            return;
+          }
+          const t = now - j.t0;
+          if (j.kind === "measure") {
+            const p = ease(Math.min(t / 600, 1));
+            setBox(j.box, r, p, p, Math.round(r.width * p) + " × " + Math.round(r.height * p) + " px");
+            a.tx = clampX(r.left + r.width * p); a.ty = clampY(r.top + r.height * p);
+            if (t > 1500) { dropJob(a, false); a.next = now + rand(400, 1400); }
+          } else if (j.kind === "mark") {
+            const p = ease(Math.min(t / 900, 1));
+            setBox(j.box, r, p, 1, "Highlight");
+            a.tx = clampX(r.left + r.width * p); a.ty = clampY(r.top + r.height * .6);
+            if (t > 1700) { dropJob(a, false); a.next = now + rand(400, 1400); }
+          } else if (j.kind === "click") {
+            setBox(j.box, r, 1, 1, "click ✔");
+            a.tx = clampX(r.left + r.width / 2); a.ty = clampY(r.top + r.height / 2);
+            if (t > 260 && !j.again) { j.again = 1; ripple(a); }
+            if (t > 1100) { dropJob(a, false); a.next = now + rand(400, 1400); }
+          } else {
+            a.tx = clampX(r.right - 4); a.ty = clampY(r.top - 4);
+            if (t > 2000) { dropJob(a, false); a.next = now + rand(500, 1500); }
+          }
+        }
+
+        let last = performance.now(), fps = 60;
+        function tick(now) {
+          const dtRaw = (now - last) / 1000, dt = Math.min(.033, dtRaw); last = now;
+          if (dtRaw > 0) fps = fps * .95 + Math.min(144, 1 / dtRaw) * .05;
+          const t = now / 1000, rest = docked();
+          const pct = Math.round(100 * scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight));
+
+          agents.forEach((a, i) => {
+            if (rest) {
+              dropJob(a, true);
+              /* flush pending queue → reveal everything instantly when docking */
+              if (pending.size) { pending.forEach((_, el) => reveal(el)); pending.clear(); }
+              if (!a.isDocked) { a.isDocked = true; a.el.classList.add("docked"); a.lbl.textContent = a.name; }
+              const gap = Math.min(42, (innerHeight - 150) / agents.length);
+              a.tx = innerWidth - (innerWidth < 768 ? 22 : 30);
+              a.ty = Math.max(84, innerHeight * .16) + i * gap + Math.sin(t * .8 + a.ph) * 3;
+            } else {
+              if (a.isDocked) { a.isDocked = false; a.el.classList.remove("docked"); }
+
+              /* live readouts for the two "monitor" agents */
+              if ((a.kind === "fps" || a.kind === "deploy") && now > a.lblAt) {
+                a.lblAt = now + 250;
+                a.lbl.textContent = a.kind === "fps" ? "FPS " + Math.round(fps) : "Deploy " + pct + "%";
+              }
+
+              /* build agents grab new content; others help only when it piles up */
+              if (!a.job && pending.size && (a.kind === "build" || (pending.size > 2 && a.kind !== "fps" && a.kind !== "deploy"))) {
+                let best = null, top = 1e9;
+                for (const [el, q] of pending) {
+                  const r = el.getBoundingClientRect();
+                  if (r.width === 0 || r.bottom < 0 || now - q > 4000) { reveal(el); continue; }
+                  if (r.top < top) { top = r.top; best = el; }
+                }
+                if (best) { pending.delete(best); a.job = { el: best, kind: "build", ph: 0, t0: now }; if (Math.random() < .45 && now > a.talkUntil) say(a, now, roster[agents.indexOf(a)][3]); }
+              }
+              /* otherwise do their own thing */
+              if (!a.job && a.kind !== "fps" && a.kind !== "deploy" && now > a.next && !ambientStart(a, now)) a.next = now + 700;
+
+              const job = a.job;
+              if (job) {
+                const r = job.el.getBoundingClientRect();
+                if (r.bottom < 0 || r.top > innerHeight + 60) { dropJob(a, true); a.next = now + 300; }
+                else if (job.kind !== "build") ambientStep(a, job, r, now);
+                else if (job.ph === 0) {
+                  a.tx = clampX(r.left); a.ty = clampY(r.top);
+                  if (Math.hypot(a.x - a.tx, a.y - a.ty) < 30 || now - job.t0 > 1000) { job.ph = 1; job.t0 = now; job.box = makeBox("", null); job.label = labelOf(job.el); ripple(a); }
+                } else if (job.ph === 1) {
+                  const p = ease(Math.min((now - job.t0) / Math.min(700, 380 + r.width * .25), 1));
+                  setBox(job.box, r, p, p, job.label + " · " + Math.round(r.width * p) + "×" + Math.round(r.height * p));
+                  a.tx = clampX(r.left + r.width * p); a.ty = clampY(r.top + r.height * p);
+                  if (p >= 1) { reveal(job.el); setBox(job.box, r, 1, 1, job.label + " · rendered"); ripple(a); job.ph = 2; job.t0 = now; }
+                } else {
+                  setBox(job.box, r, 1, 1, job.label + " · rendered");
+                  a.tx = clampX(r.right); a.ty = clampY(r.bottom);
+                  if (now - job.t0 > 500) { dropJob(a, false); a.next = now + rand(500, 1500); a.hx = a.x; a.hy = a.y; }
+                }
+              } else if (a.kind === "fps" || a.kind === "deploy") {   /* monitors hover in a fixed corner */
+                const fx = a.kind === "fps" ? innerWidth * .8 : innerWidth * .14, fy = a.kind === "fps" ? 120 : innerHeight - 110;
+                a.tx = fx + Math.cos(t * a.w + a.ph) * 22; a.ty = fy + Math.sin(t * a.w * 1.3 + a.ph) * 14;
+              } else {                                                /* between tasks: drift on a slow orbit */
+                if (now > a.next + 4000 || (a.hx === 0 && a.hy === 0)) { a.hx = rand(.06, .88) * innerWidth; a.hy = rand(.15, .85) * innerHeight; }
+                a.tx = a.hx + Math.cos(t * a.w + a.ph) * a.r;
+                a.ty = a.hy + Math.sin(t * a.w * 1.3 + a.ph) * a.r * .7;
+              }
+            }
+
+            /* spring: gentle overshoot feels hand-driven */
+            const act = a.job && (a.job.ph === 1);
+            const stiff = act ? a.k * 2.2 : (a.job ? a.k * 1.3 : (rest ? a.k * .7 : a.k * .4));
+            const damp = a.job ? a.c * 1.1 : a.c;
+            a.vx += (stiff * (a.tx - a.x) - damp * a.vx) * dt;
+            a.vy += (stiff * (a.ty - a.y) - damp * a.vy) * dt;
+            a.x += a.vx * dt; a.y += a.vy * dt;
+            a.el.style.transform = "translate3d(" + a.x.toFixed(1) + "px," + a.y.toFixed(1) + "px,0)";
+            a.ptr.style.transform = "rotate(" + Math.max(-28, Math.min(28, a.vx * .03)).toFixed(1) + "deg)";
+          });
+          requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+
+        /* when idle (no scrolling for 5s) agents keep working on what's on screen,
+           and re-pick drift spots after a resize */
+        addEventListener("resize", () => agents.forEach(a => { a.hx = rand(.06, .88) * innerWidth; a.hy = rand(.15, .85) * innerHeight; }));
+      }
+
+      /* code console (✏️ EDIT 23: change the output lines to describe you) */
+      const run = $("#run"), out = $("#out");
+      run.onclick = () => {
+        if (run.disabled) return;
+        run.disabled = true; run.textContent = "Running…";
+        const lines = ["> engineer.name → " + full, "> focus → AI apps, Full stack, Automation", "> build → test → ship ✔"];
+        out.innerHTML = "";
+        lines.forEach((l, i) => setTimeout(() => {
+          const d = document.createElement("div"); d.textContent = l; out.appendChild(d);
+          if (i === lines.length - 1) { run.textContent = "▶ Run"; run.disabled = false; }
+        }, 400 * (i + 1)));
+      };
+
+      /* project filters */
+      $$(".filters button").forEach(b => b.onclick = () => {
+        $$(".filters button").forEach(x => x.classList.remove("on")); b.classList.add("on");
+        $$(".project").forEach(p => {
+          const show = b.dataset.f === "all" || p.dataset.cat.split(" ").includes(b.dataset.f);
+          p.style.display = show ? "grid" : "none"; p.classList.add("in");
+        });
+      });
+
+      /* copy email */
+      const toast = $("#toast");
+      $("#copy").onclick = () => {
+        const say = m => { toast.textContent = m; toast.classList.add("show"); setTimeout(() => toast.classList.remove("show"), 2200); };
+        (navigator.clipboard ? navigator.clipboard.writeText(CONFIG.email) : Promise.reject())
+          .then(() => say("Email copied ✓")).catch(() => say(CONFIG.email));
+      };
+    })();
+  </script>
+</body>
+
+</html>
